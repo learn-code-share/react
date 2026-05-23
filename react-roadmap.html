@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Learning Roadmap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #0f1117;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1a1f2e 0%, #161b27 100%);
+      border-bottom: 1px solid #1e2d40;
+      padding: 3rem 0 2.5rem;
+    }
+
+    .react-logo {
+      font-size: 3.5rem;
+      animation: spin 12s linear infinite;
+      display: inline-block;
+      color: #61dafb;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Timeline spine */
+    .roadmap-wrapper {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .roadmap-wrapper::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, #61dafb33, #61dafb88, #a855f788, #a855f733);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    /* Stage card */
+    .stage {
+      position: relative;
+      width: 45%;
+      margin-bottom: 2rem;
+    }
+
+    .stage.left  { margin-left: 0; margin-right: auto; text-align: right; padding-right: 2.5rem; }
+    .stage.right { margin-left: auto; margin-right: 0; padding-left: 2.5rem; }
+
+    /* Connector dot on spine */
+    .stage::after {
+      content: '';
+      position: absolute;
+      top: 1.4rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #61dafb;
+      border: 3px solid #0f1117;
+      z-index: 1;
+    }
+
+    .stage.left::after  { right: -7px; }
+    .stage.right::after { left: -7px; }
+
+    .stage.upcoming::after { background: #a855f7; }
+    .stage.future::after   { background: #475569; }
+
+    /* Card body */
+    .stage-card {
+      background: #1a1f2e;
+      border: 1px solid #1e2d40;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .stage.done     .stage-card { border-color: #0ea5e9; }
+    .stage.upcoming .stage-card { border-color: #a855f7; }
+    .stage.future   .stage-card { border-color: #334155; opacity: 0.7; }
+
+    .stage.done     .stage-card:hover { border-color: #38bdf8; box-shadow: 0 8px 30px #0ea5e920; }
+    .stage.upcoming .stage-card:hover { border-color: #c084fc; box-shadow: 0 8px 30px #a855f720; }
+    .stage.future   .stage-card:hover { opacity: 1; border-color: #475569; }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .stage.left .stage-header { justify-content: flex-end; }
+
+    .stage-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .done-num     { background: #0ea5e920; color: #38bdf8; border: 1px solid #0ea5e940; }
+    .upcoming-num { background: #a855f720; color: #c084fc; border: 1px solid #a855f740; }
+    .future-num   { background: #33415520; color: #64748b; border: 1px solid #33415540; }
+
+    .stage-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .done-title     { color: #38bdf8; }
+    .upcoming-title { color: #c084fc; }
+    .future-title   { color: #64748b; }
+
+    /* Topic pills */
+    .topic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .stage.left .topic-list { justify-content: flex-end; }
+
+    .topic {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .done-topic     { background: #0c2a3a; color: #7dd3fc; border: 1px solid #0ea5e930; }
+    .upcoming-topic { background: #2e1a45; color: #d8b4fe; border: 1px solid #a855f730; }
+    .future-topic   { background: #1e2535; color: #475569; border: 1px solid #33415530; }
+
+    /* Click hint */
+    .click-hint {
+      font-size: 0.7rem;
+      color: #475569;
+      margin-top: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .stage.left .click-hint { justify-content: flex-end; }
+
+    /* Milestone center node */
+    .milestone {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin: 0.5rem auto 2rem;
+      width: fit-content;
+    }
+
+    .milestone-inner {
+      background: #1a1f2e;
+      border: 2px solid #61dafb55;
+      border-radius: 50px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.75rem;
+      color: #61dafb;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Offcanvas overrides */
+    .offcanvas {
+      background: #13171f !important;
+      border-left: 1px solid #1e2d40 !important;
+      width: 420px !important;
+    }
+
+    .offcanvas-header {
+      border-bottom: 1px solid #1e2d40;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .offcanvas-body { padding: 1.5rem; overflow-y: auto; }
+
+    .panel-stage-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    .panel-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 0.5rem;
+    }
+
+    .explanation {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* Code block */
+    .code-block {
+      background: #0d1117;
+      border: 1px solid #1e2d40;
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+      color: #e2e8f0;
+      margin-bottom: 0.75rem;
+    }
+
+    .code-label {
+      font-size: 0.68rem;
+      color: #475569;
+      margin-bottom: 0.3rem;
+      font-family: monospace;
+    }
+
+    /* Syntax highlighting */
+    .kw  { color: #c084fc; }   /* keywords */
+    .fn  { color: #38bdf8; }   /* functions */
+    .str { color: #86efac; }   /* strings */
+    .cm  { color: #4b5563; font-style: italic; } /* comments */
+    .tag { color: #f87171; }   /* jsx tags */
+    .attr{ color: #fbbf24; }   /* attributes */
+    .num { color: #fb923c; }   /* numbers */
+
+    /* Remember points */
+    .remember-list { list-style: none; padding: 0; margin: 0; }
+
+    .remember-list li {
+      display: flex;
+      gap: 0.6rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #1e2d4050;
+      font-size: 0.875rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .remember-list li:last-child { border-bottom: none; }
+
+    .remember-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #1e2d40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.65rem;
+      color: #61dafb;
+      font-weight: 700;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #1e2d40;
+      margin: 1.25rem 0;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .roadmap-wrapper::before { left: 20px; }
+
+      .stage { width: 100%; padding-left: 3rem !important; padding-right: 0 !important;
+               text-align: left !important; }
+
+      .stage::after { left: 13px !important; right: auto !important; }
+
+      .stage.left .stage-header,
+      .stage.left .topic-list,
+      .stage.left .click-hint { justify-content: flex-start; }
+
+      .offcanvas { width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero text-center">
+    <div class="react-logo mb-3">⚛</div>
+    <h1 class="fw-bold fs-2 mb-1">React Learning Roadmap</h1>
+    <p class="text-secondary mb-0">Click any stage to see explanation, examples, and key points</p>
+  </div>
+
+  <!-- Roadmap -->
+  <div class="container py-5">
+    <div class="roadmap-wrapper">
+
+      <!-- 1 — JSX & Components -->
+      <div class="stage left done">
+        <div class="stage-card" onclick="openPanel(1)">
+          <div class="stage-header">
+            <span class="stage-num done-num">Stage 1</span>
+            <h3 class="stage-title done-title">JSX &amp; Components</h3>
+          </div>
+          <p class="text-secondary small mb-2">The building blocks — how React renders UI and how to split it into reusable pieces.</p>
+          <div class="topic-list">
+            <span class="topic done-topic">JSX syntax</span>
+            <span class="topic done-topic">Functional components</span>
+            <span class="topic done-topic">Component composition</span>
+            <span class="topic done-topic">Rendering lists</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 2 — Props -->
+      <div class="stage right done">
+        <div class="stage-card" onclick="openPanel(2)">
+          <div class="stage-header">
+            <span class="stage-num done-num">Stage 2</span>
+            <h3 class="stage-title done-title">Props</h3>
+          </div>
+          <p class="text-secondary small mb-2">How parent components pass data and callbacks down to children.</p>
+          <div class="topic-list">
+            <span class="topic done-topic">Passing props</span>
+            <span class="topic done-topic">Default props</span>
+            <span class="topic done-topic">children prop</span>
+            <span class="topic done-topic">TypeScript types</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 3 — State -->
+      <div class="stage left done">
+        <div class="stage-card" onclick="openPanel(3)">
+          <div class="stage-header">
+            <span class="stage-num done-num">Stage 3</span>
+            <h3 class="stage-title done-title">State</h3>
+          </div>
+          <p class="text-secondary small mb-2">Making components reactive — triggering re-renders when data changes.</p>
+          <div class="topic-list">
+            <span class="topic done-topic">useState</span>
+            <span class="topic done-topic">State updates &amp; immutability</span>
+            <span class="topic done-topic">Controlled inputs</span>
+            <span class="topic done-topic">Lifting state up</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 4 — Core Hooks -->
+      <div class="stage right done">
+        <div class="stage-card" onclick="openPanel(4)">
+          <div class="stage-header">
+            <span class="stage-num done-num">Stage 4</span>
+            <h3 class="stage-title done-title">Core Hooks</h3>
+          </div>
+          <p class="text-secondary small mb-2">Built-in hooks that cover the most common component needs.</p>
+          <div class="topic-list">
+            <span class="topic done-topic">useEffect</span>
+            <span class="topic done-topic">useRef</span>
+            <span class="topic done-topic">useCallback</span>
+            <span class="topic done-topic">useMemo</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- Milestone -->
+      <div class="milestone">
+        <div class="milestone-inner"><i class="bi bi-flag-fill me-2"></i>Fundamentals Complete — Moving to Real-World Patterns</div>
+      </div>
+
+      <!-- 5 — Lifecycle -->
+      <div class="stage left upcoming">
+        <div class="stage-card" onclick="openPanel(5)">
+          <div class="stage-header">
+            <span class="stage-num upcoming-num">Stage 5</span>
+            <h3 class="stage-title upcoming-title">Component Lifecycle</h3>
+          </div>
+          <p class="text-secondary small mb-2">Understanding when and why effects run — the React mental model for side effects.</p>
+          <div class="topic-list">
+            <span class="topic upcoming-topic">Mount / Update / Unmount</span>
+            <span class="topic upcoming-topic">useEffect dependency array</span>
+            <span class="topic upcoming-topic">Cleanup functions</span>
+            <span class="topic upcoming-topic">Avoid stale closures</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 6 — State Management -->
+      <div class="stage right upcoming">
+        <div class="stage-card" onclick="openPanel(6)">
+          <div class="stage-header">
+            <span class="stage-num upcoming-num">Stage 6</span>
+            <h3 class="stage-title upcoming-title">State Management</h3>
+          </div>
+          <p class="text-secondary small mb-2">Sharing state across the component tree without prop drilling.</p>
+          <div class="topic-list">
+            <span class="topic upcoming-topic">useContext + createContext</span>
+            <span class="topic upcoming-topic">useReducer</span>
+            <span class="topic upcoming-topic">Context + Reducer pattern</span>
+            <span class="topic upcoming-topic">When to use global state</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 7 — Axios & APIs -->
+      <div class="stage left upcoming">
+        <div class="stage-card" onclick="openPanel(7)">
+          <div class="stage-header">
+            <span class="stage-num upcoming-num">Stage 7</span>
+            <h3 class="stage-title upcoming-title">API Calls with Axios</h3>
+          </div>
+          <p class="text-secondary small mb-2">Fetching real data and managing async state cleanly in React.</p>
+          <div class="topic-list">
+            <span class="topic upcoming-topic">Axios vs fetch</span>
+            <span class="topic upcoming-topic">GET / POST / PUT / DELETE</span>
+            <span class="topic upcoming-topic">Loading &amp; error states</span>
+            <span class="topic upcoming-topic">useEffect + async pattern</span>
+            <span class="topic upcoming-topic">Interceptors</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- Milestone -->
+      <div class="milestone">
+        <div class="milestone-inner"><i class="bi bi-flag-fill me-2"></i>Intermediate — Building Full Features</div>
+      </div>
+
+      <!-- 8 — Custom Hooks -->
+      <div class="stage right future">
+        <div class="stage-card" onclick="openPanel(8)">
+          <div class="stage-header">
+            <span class="stage-num future-num">Stage 8</span>
+            <h3 class="stage-title future-title">Custom Hooks</h3>
+          </div>
+          <p class="text-secondary small mb-2">Extracting reusable stateful logic out of components.</p>
+          <div class="topic-list">
+            <span class="topic future-topic">useFetch</span>
+            <span class="topic future-topic">useLocalStorage</span>
+            <span class="topic future-topic">useDebounce</span>
+            <span class="topic future-topic">Rules of Hooks</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 9 — Routing -->
+      <div class="stage left future">
+        <div class="stage-card" onclick="openPanel(9)">
+          <div class="stage-header">
+            <span class="stage-num future-num">Stage 9</span>
+            <h3 class="stage-title future-title">Routing</h3>
+          </div>
+          <p class="text-secondary small mb-2">Multi-page apps in a single-page architecture.</p>
+          <div class="topic-list">
+            <span class="topic future-topic">React Router v6</span>
+            <span class="topic future-topic">Nested routes</span>
+            <span class="topic future-topic">URL params &amp; query strings</span>
+            <span class="topic future-topic">Protected routes</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 10 — Forms -->
+      <div class="stage right future">
+        <div class="stage-card" onclick="openPanel(10)">
+          <div class="stage-header">
+            <span class="stage-num future-num">Stage 10</span>
+            <h3 class="stage-title future-title">Forms &amp; Validation</h3>
+          </div>
+          <p class="text-secondary small mb-2">Handling user input reliably at scale.</p>
+          <div class="topic-list">
+            <span class="topic future-topic">Controlled vs uncontrolled</span>
+            <span class="topic future-topic">React Hook Form</span>
+            <span class="topic future-topic">Zod / Yup validation</span>
+            <span class="topic future-topic">Error messages</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 11 — Performance -->
+      <div class="stage left future">
+        <div class="stage-card" onclick="openPanel(11)">
+          <div class="stage-header">
+            <span class="stage-num future-num">Stage 11</span>
+            <h3 class="stage-title future-title">Performance</h3>
+          </div>
+          <p class="text-secondary small mb-2">Understanding why re-renders happen and how to control them.</p>
+          <div class="topic-list">
+            <span class="topic future-topic">React.memo</span>
+            <span class="topic future-topic">useMemo / useCallback deep dive</span>
+            <span class="topic future-topic">Code splitting + lazy()</span>
+            <span class="topic future-topic">React DevTools Profiler</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+      <!-- 12 — Testing -->
+      <div class="stage right future">
+        <div class="stage-card" onclick="openPanel(12)">
+          <div class="stage-header">
+            <span class="stage-num future-num">Stage 12</span>
+            <h3 class="stage-title future-title">Testing</h3>
+          </div>
+          <p class="text-secondary small mb-2">Verifying components behave correctly as they're built and modified.</p>
+          <div class="topic-list">
+            <span class="topic future-topic">Vitest / Jest</span>
+            <span class="topic future-topic">React Testing Library</span>
+            <span class="topic future-topic">Mocking API calls</span>
+            <span class="topic future-topic">User-event testing</span>
+          </div>
+          <div class="click-hint"><i class="bi bi-arrow-up-right-square"></i> Click to explore</div>
+        </div>
+      </div>
+
+    </div><!-- /roadmap-wrapper -->
+
+    <div class="text-center mt-4 pt-4 border-top" style="border-color:#1e2d40 !important">
+      <p class="text-secondary small mb-0">
+        <i class="bi bi-lightbulb me-1" style="color:#facc15"></i>
+        Each stage builds on the previous one. Spend more time on Stages 5–7 — they're where React "clicks".
+      </p>
+    </div>
+  </div>
+
+  <!-- Offcanvas Panel -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="stagePanel">
+    <div class="offcanvas-header">
+      <div>
+        <div id="panelNum" class="panel-stage-num"></div>
+        <h2 id="panelTitle" class="panel-title"></h2>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+
+      <div class="section-label">What it is</div>
+      <p id="panelExplanation" class="explanation"></p>
+
+      <hr class="divider">
+
+      <div class="section-label">Examples</div>
+      <div id="panelExamples"></div>
+
+      <hr class="divider">
+
+      <div class="section-label mb-2">Remember</div>
+      <ul id="panelRemember" class="remember-list"></ul>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const stages = {
+      1: {
+        num: 'Stage 1',
+        title: 'JSX & Components',
+        color: '#38bdf8',
+        numBg: 'background:#0ea5e920;color:#38bdf8;border:1px solid #0ea5e940',
+        explanation: `JSX lets you write HTML-like syntax directly inside JavaScript — React transforms it into function calls that build the UI. Components are just JavaScript functions that return JSX; you compose an entire app by nesting them like HTML tags.`,
+        examples: [
+          {
+            label: 'Defining and using a component',
+            code: `<span class="cm">// A component is just a function that returns JSX</span>
+<span class="kw">function</span> <span class="fn">Greeting</span>({ name }) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="str">"card"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h1&gt;</span>Hello, {name}!<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="cm">// Use it like an HTML tag</span>
+<span class="tag">&lt;Greeting</span> <span class="attr">name</span>=<span class="str">"Alice"</span> <span class="tag">/&gt;</span>`
+          },
+          {
+            label: 'Rendering a list with .map()',
+            code: `<span class="kw">const</span> items = [<span class="str">'Apples'</span>, <span class="str">'Bananas'</span>, <span class="str">'Oranges'</span>];
+
+<span class="kw">function</span> <span class="fn">ShoppingList</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;ul&gt;</span>
+      {items.<span class="fn">map</span>((item) =&gt; (
+        <span class="tag">&lt;li</span> <span class="attr">key</span>={item}<span class="tag">&gt;</span>{item}<span class="tag">&lt;/li&gt;</span>
+      ))}
+    <span class="tag">&lt;/ul&gt;</span>
+  );
+}`
+          }
+        ],
+        remember: [
+          'Component names must start with a capital letter — lowercase is treated as a plain HTML tag.',
+          'JSX must return a single root element. Wrap siblings in <code>&lt;&gt;...&lt;/&gt;</code> (Fragment) if you don\'t want an extra div.',
+          'JavaScript expressions go inside curly braces <code>{ }</code> — you can\'t put statements like <code>if</code> directly in JSX.'
+        ]
+      },
+
+      2: {
+        num: 'Stage 2',
+        title: 'Props',
+        color: '#38bdf8',
+        numBg: 'background:#0ea5e920;color:#38bdf8;border:1px solid #0ea5e940',
+        explanation: `Props are how a parent component passes data into a child — think of them as function arguments for your component. They always flow one way: parent → child, which makes data flow predictable and easy to trace.`,
+        examples: [
+          {
+            label: 'Passing data and a callback',
+            code: `<span class="kw">function</span> <span class="fn">Button</span>({ label, onClick }) {
+  <span class="kw">return</span> <span class="tag">&lt;button</span> <span class="attr">onClick</span>={onClick}<span class="tag">&gt;</span>{label}<span class="tag">&lt;/button&gt;</span>;
+}
+
+<span class="cm">// Parent uses it:</span>
+<span class="tag">&lt;Button</span>
+  <span class="attr">label</span>=<span class="str">"Save"</span>
+  <span class="attr">onClick</span>={() =&gt; <span class="fn">console.log</span>(<span class="str">'saved!'</span>)}
+<span class="tag">/&gt;</span>`
+          },
+          {
+            label: 'The children prop — wrapping content',
+            code: `<span class="kw">function</span> <span class="fn">Card</span>({ title, children }) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="str">"card"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>{title}<span class="tag">&lt;/h2&gt;</span>
+      {children}  <span class="cm">// whatever is nested inside</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="tag">&lt;Card</span> <span class="attr">title</span>=<span class="str">"Profile"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p&gt;</span>This is the card body.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/Card&gt;</span>`
+          }
+        ],
+        remember: [
+          'Props are <strong>read-only</strong> — never modify them inside the child component. Mutating props breaks React\'s one-way data flow.',
+          'Use destructuring <code>({ label, onClick })</code> in the function signature to keep the code clean.',
+          'If a child needs to change parent data, pass a <strong>callback function</strong> as a prop — the child calls it, the parent updates state.'
+        ]
+      },
+
+      3: {
+        num: 'Stage 3',
+        title: 'State',
+        color: '#38bdf8',
+        numBg: 'background:#0ea5e920;color:#38bdf8;border:1px solid #0ea5e940',
+        explanation: `State is data that lives inside a component and changes over time. Every time you call the setter, React schedules a re-render with the new value — the UI stays in sync automatically. Props come from outside; state is owned internally.`,
+        examples: [
+          {
+            label: 'Counter with useState',
+            code: `<span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">Counter</span>() {
+  <span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>);
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;button</span> <span class="attr">onClick</span>={() =&gt; <span class="fn">setCount</span>(count + <span class="num">1</span>)}<span class="tag">&gt;</span>
+      Clicked {count} times
+    <span class="tag">&lt;/button&gt;</span>
+  );
+}`
+          },
+          {
+            label: 'Controlled input (form field)',
+            code: `<span class="kw">function</span> <span class="fn">NameInput</span>() {
+  <span class="kw">const</span> [name, setName] = <span class="fn">useState</span>(<span class="str">''</span>);
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;input</span>
+      <span class="attr">value</span>={name}
+      <span class="attr">onChange</span>={(e) =&gt; <span class="fn">setName</span>(e.target.value)}
+      <span class="attr">placeholder</span>=<span class="str">"Your name"</span>
+    <span class="tag">/&gt;</span>
+  );
+}`
+          }
+        ],
+        remember: [
+          'Never mutate state directly (<code>count++</code> won\'t trigger a re-render). Always use the setter: <code>setCount(count + 1)</code>.',
+          'State updates are <strong>asynchronous and batched</strong>. If the new value depends on the old one, use the functional form: <code>setCount(prev => prev + 1)</code>.',
+          'When multiple components need the same state, <strong>lift it up</strong> to their closest common ancestor and pass it down as props.'
+        ]
+      },
+
+      4: {
+        num: 'Stage 4',
+        title: 'Core Hooks',
+        color: '#38bdf8',
+        numBg: 'background:#0ea5e920;color:#38bdf8;border:1px solid #0ea5e940',
+        explanation: `Hooks are functions that let you plug into React features from a function component. Beyond useState, the most useful built-ins are useEffect (side effects), useRef (DOM access or mutable values), useCallback (stable function references), and useMemo (expensive calculations).`,
+        examples: [
+          {
+            label: 'useRef — accessing a DOM element',
+            code: `<span class="kw">function</span> <span class="fn">SearchBox</span>() {
+  <span class="kw">const</span> inputRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+
+  <span class="kw">function</span> <span class="fn">focusInput</span>() {
+    inputRef.current.<span class="fn">focus</span>(); <span class="cm">// direct DOM access</span>
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;&gt;</span>
+      <span class="tag">&lt;input</span> <span class="attr">ref</span>={inputRef} <span class="tag">/&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">onClick</span>={focusInput}<span class="tag">&gt;</span>Focus<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/&gt;</span>
+  );
+}`
+          },
+          {
+            label: 'useMemo — skip expensive recalculation',
+            code: `<span class="kw">const</span> sortedList = <span class="fn">useMemo</span>(
+  () =&gt; [...items].<span class="fn">sort</span>((a, b) =&gt; a.price - b.price),
+  [items] <span class="cm">// only re-sort when items changes</span>
+);
+
+<span class="cm">// useCallback — stable function reference</span>
+<span class="kw">const</span> handleDelete = <span class="fn">useCallback</span>(
+  (id) =&gt; <span class="fn">deleteItem</span>(id),
+  [] <span class="cm">// created once, never re-created</span>
+);`
+          }
+        ],
+        remember: [
+          'Hooks can only be called at the <strong>top level</strong> of a component — never inside loops, conditions, or nested functions.',
+          '<code>useRef</code> changes don\'t trigger re-renders — use it for values you need to read/write without causing UI updates.',
+          'Don\'t over-memoize. <code>useMemo</code> and <code>useCallback</code> add complexity; only reach for them when you\'ve measured a real performance problem.'
+        ]
+      },
+
+      5: {
+        num: 'Stage 5',
+        title: 'Component Lifecycle',
+        color: '#c084fc',
+        numBg: 'background:#a855f720;color:#c084fc;border:1px solid #a855f740',
+        explanation: `Every component goes through three phases: mount (added to the DOM), update (re-rendered due to state/prop changes), and unmount (removed from the DOM). In function components, all three are handled by <code>useEffect</code> — the dependency array controls when it runs.`,
+        examples: [
+          {
+            label: 'Mount, update, and cleanup in one hook',
+            code: `<span class="fn">useEffect</span>(() =&gt; {
+  <span class="cm">// Runs after mount (and after each update if deps change)</span>
+  <span class="kw">const</span> timer = <span class="fn">setInterval</span>(() =&gt; <span class="fn">tick</span>(), <span class="num">1000</span>);
+
+  <span class="cm">// Cleanup — runs before unmount (or before next effect)</span>
+  <span class="kw">return</span> () =&gt; <span class="fn">clearInterval</span>(timer);
+
+}, []); <span class="cm">// [] = run once on mount only</span>`
+          },
+          {
+            label: 'React to a prop or state change',
+            code: `<span class="kw">function</span> <span class="fn">UserProfile</span>({ userId }) {
+  <span class="kw">const</span> [user, setUser] = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    <span class="cm">// Re-runs every time userId changes</span>
+    <span class="fn">fetchUser</span>(userId).<span class="fn">then</span>(setUser);
+  }, [userId]); <span class="cm">// userId is the dependency</span>
+
+  <span class="kw">return</span> <span class="tag">&lt;div&gt;</span>{user?.name}<span class="tag">&lt;/div&gt;</span>;
+}`
+          }
+        ],
+        remember: [
+          '<code>[]</code> runs once on mount. <code>[dep]</code> runs on mount and whenever <code>dep</code> changes. No array runs after <strong>every</strong> render.',
+          'Always clean up subscriptions, timers, and event listeners in the return function — otherwise you\'ll get memory leaks and state updates on unmounted components.',
+          'The function inside <code>useEffect</code> cannot be <code>async</code> directly. Define an async function inside it and call it immediately.'
+        ]
+      },
+
+      6: {
+        num: 'Stage 6',
+        title: 'State Management',
+        color: '#c084fc',
+        numBg: 'background:#a855f720;color:#c084fc;border:1px solid #a855f740',
+        explanation: `When many unrelated components need the same data, threading props through every level becomes messy — this is called "prop drilling". Context creates a global bucket of state any component can read. Pair it with useReducer for a clean, Redux-like pattern without extra libraries.`,
+        examples: [
+          {
+            label: 'Context — share state without prop drilling',
+            code: `<span class="kw">const</span> ThemeContext = <span class="fn">createContext</span>(<span class="str">'light'</span>);
+
+<span class="cm">// Wrap your app (or a subtree) in the Provider</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;ThemeContext.Provider</span> <span class="attr">value</span>=<span class="str">"dark"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;Toolbar /&gt;</span>
+    <span class="tag">&lt;/ThemeContext.Provider&gt;</span>
+  );
+}
+
+<span class="cm">// Any child can read it — no prop needed</span>
+<span class="kw">function</span> <span class="fn">Toolbar</span>() {
+  <span class="kw">const</span> theme = <span class="fn">useContext</span>(ThemeContext);
+  <span class="kw">return</span> <span class="tag">&lt;div</span> <span class="attr">className</span>={theme}<span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>;
+}`
+          },
+          {
+            label: 'useReducer — manage complex state transitions',
+            code: `<span class="kw">function</span> <span class="fn">reducer</span>(state, action) {
+  <span class="kw">switch</span> (action.type) {
+    <span class="kw">case</span> <span class="str">'increment'</span>: <span class="kw">return</span> { count: state.count + <span class="num">1</span> };
+    <span class="kw">case</span> <span class="str">'reset'</span>:     <span class="kw">return</span> { count: <span class="num">0</span> };
+    <span class="kw">default</span>: <span class="kw">return</span> state;
+  }
+}
+
+<span class="kw">const</span> [state, dispatch] = <span class="fn">useReducer</span>(reducer, { count: <span class="num">0</span> });
+<span class="fn">dispatch</span>({ type: <span class="str">'increment'</span> });`
+          }
+        ],
+        remember: [
+          'Every component that consumes a Context <strong>re-renders when the context value changes</strong> — keep context values stable with <code>useMemo</code>.',
+          'Use <code>useReducer</code> instead of multiple <code>useState</code> calls when state transitions are related or complex.',
+          'Context is not a replacement for all state. Local component state (<code>useState</code>) is still the right choice for data that only one component needs.'
+        ]
+      },
+
+      7: {
+        num: 'Stage 7',
+        title: 'API Calls with Axios',
+        color: '#c084fc',
+        numBg: 'background:#a855f720;color:#c084fc;border:1px solid #a855f740',
+        explanation: `Axios is a promise-based HTTP client that gives you cleaner syntax than the native fetch API, automatic JSON parsing, and built-in interceptors for auth headers or error handling. You trigger API calls inside <code>useEffect</code> and store the result in state.`,
+        examples: [
+          {
+            label: 'Fetch data on mount with loading + error states',
+            code: `<span class="kw">function</span> <span class="fn">UserList</span>() {
+  <span class="kw">const</span> [users, setUsers]     = <span class="fn">useState</span>([]);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    axios.<span class="fn">get</span>(<span class="str">'/api/users'</span>)
+      .<span class="fn">then</span>((res) =&gt; <span class="fn">setUsers</span>(res.data))
+      .<span class="fn">catch</span>((err) =&gt; <span class="fn">setError</span>(err.message))
+      .<span class="fn">finally</span>(() =&gt; <span class="fn">setLoading</span>(<span class="kw">false</span>));
+  }, []);
+
+  <span class="kw">if</span> (loading) <span class="kw">return</span> <span class="tag">&lt;p&gt;</span>Loading...<span class="tag">&lt;/p&gt;</span>;
+  <span class="kw">if</span> (error)   <span class="kw">return</span> <span class="tag">&lt;p&gt;</span>Error: {error}<span class="tag">&lt;/p&gt;</span>;
+  <span class="kw">return</span> <span class="tag">&lt;ul&gt;</span>{users.<span class="fn">map</span>(u =&gt; <span class="tag">&lt;li</span> <span class="attr">key</span>={u.id}<span class="tag">&gt;</span>{u.name}<span class="tag">&lt;/li&gt;</span>)}<span class="tag">&lt;/ul&gt;</span>;
+}`
+          },
+          {
+            label: 'POST request and interceptor for auth token',
+            code: `<span class="cm">// Attach auth token to every request globally</span>
+axios.interceptors.request.<span class="fn">use</span>((config) =&gt; {
+  config.headers.Authorization = <span class="str">\`Bearer \${<span class="fn">getToken</span>()}\`</span>;
+  <span class="kw">return</span> config;
+});
+
+<span class="cm">// POST — create a new user</span>
+<span class="kw">async function</span> <span class="fn">createUser</span>(data) {
+  <span class="kw">const</span> res = <span class="kw">await</span> axios.<span class="fn">post</span>(<span class="str">'/api/users'</span>, data);
+  <span class="kw">return</span> res.data;
+}`
+          }
+        ],
+        remember: [
+          'Always handle all three states: <strong>loading, success, and error</strong>. A UI that silently fails on network errors is a bad user experience.',
+          'The <code>useEffect</code> callback can\'t be <code>async</code>. Define an inner async function and call it, or use <code>.then()/.catch()</code> chaining.',
+          'On unmount, cancel in-flight requests using an <code>AbortController</code> to prevent "state update on unmounted component" warnings.'
+        ]
+      },
+
+      8: {
+        num: 'Stage 8',
+        title: 'Custom Hooks',
+        color: '#64748b',
+        numBg: 'background:#33415520;color:#64748b;border:1px solid #33415540',
+        explanation: `A custom hook is a plain JavaScript function whose name starts with "use" and that calls other hooks. They let you extract repeated stateful logic — like data fetching or local storage sync — out of components so it can be shared and tested independently.`,
+        examples: [
+          {
+            label: 'useFetch — reusable data fetching hook',
+            code: `<span class="kw">function</span> <span class="fn">useFetch</span>(url) {
+  <span class="kw">const</span> [data, setData]       = <span class="fn">useState</span>(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    axios.<span class="fn">get</span>(url)
+      .<span class="fn">then</span>((r) =&gt; <span class="fn">setData</span>(r.data))
+      .<span class="fn">finally</span>(() =&gt; <span class="fn">setLoading</span>(<span class="kw">false</span>));
+  }, [url]);
+
+  <span class="kw">return</span> { data, loading };
+}
+
+<span class="cm">// Use it in any component, one line</span>
+<span class="kw">const</span> { data, loading } = <span class="fn">useFetch</span>(<span class="str">'/api/posts'</span>);`
+          }
+        ],
+        remember: [
+          'The name <strong>must start with "use"</strong> — React uses this convention to enforce the Rules of Hooks on your custom hook.',
+          'A custom hook has its own isolated state. Two components using the same hook do <strong>not</strong> share state — each gets its own copy.',
+          'Custom hooks are great for browser APIs (window size, geolocation, clipboard) and anything you find yourself repeating across components.'
+        ]
+      },
+
+      9: {
+        num: 'Stage 9',
+        title: 'Routing',
+        color: '#64748b',
+        numBg: 'background:#33415520;color:#64748b;border:1px solid #33415540',
+        explanation: `React Router v6 maps URL paths to components, giving you a multi-page experience without a full page reload. The browser URL changes, the correct component renders, and the app state stays intact — all within a single HTML file.`,
+        examples: [
+          {
+            label: 'Basic routing setup',
+            code: `<span class="kw">import</span> { BrowserRouter, Routes, Route, Link } <span class="kw">from</span> <span class="str">'react-router-dom'</span>;
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;BrowserRouter&gt;</span>
+      <span class="tag">&lt;nav&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="str">"/"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="str">"/about"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/Link&gt;</span>
+      <span class="tag">&lt;/nav&gt;</span>
+      <span class="tag">&lt;Routes&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/"</span>        <span class="attr">element</span>={<span class="tag">&lt;Home /&gt;</span>} <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/about"</span>   <span class="attr">element</span>={<span class="tag">&lt;About /&gt;</span>} <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/user/:id"</span> <span class="attr">element</span>={<span class="tag">&lt;User /&gt;</span>} <span class="tag">/&gt;</span>
+      <span class="tag">&lt;/Routes&gt;</span>
+    <span class="tag">&lt;/BrowserRouter&gt;</span>
+  );
+}`
+          }
+        ],
+        remember: [
+          'Use <code>&lt;Link&gt;</code> instead of <code>&lt;a href&gt;</code> — the anchor tag causes a full page reload and loses React state.',
+          '<code>useParams()</code> reads URL segments like <code>:id</code>. <code>useSearchParams()</code> reads query strings like <code>?tab=profile</code>.',
+          'Protect routes by wrapping them in a component that checks auth and redirects to <code>/login</code> if the user isn\'t authenticated.'
+        ]
+      },
+
+      10: {
+        num: 'Stage 10',
+        title: 'Forms & Validation',
+        color: '#64748b',
+        numBg: 'background:#33415520;color:#64748b;border:1px solid #33415540',
+        explanation: `Managing every input as controlled state works for small forms, but gets slow and verbose at scale. React Hook Form handles form state with uncontrolled inputs and minimal re-renders; Zod or Yup adds declarative schema validation so rules live in one place.`,
+        examples: [
+          {
+            label: 'React Hook Form with validation',
+            code: `<span class="kw">import</span> { useForm } <span class="kw">from</span> <span class="str">'react-hook-form'</span>;
+
+<span class="kw">function</span> <span class="fn">LoginForm</span>() {
+  <span class="kw">const</span> { register, handleSubmit, formState: { errors } }
+    = <span class="fn">useForm</span>();
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;form</span> <span class="attr">onSubmit</span>={<span class="fn">handleSubmit</span>((data) =&gt; <span class="fn">console.log</span>(data))}<span class="tag">&gt;</span>
+      <span class="tag">&lt;input</span> {..}<span class="fn">register</span>(<span class="str">'email'</span>, { required: <span class="kw">true</span> })} <span class="tag">/&gt;</span>
+      {errors.email &amp;&amp; <span class="tag">&lt;span&gt;</span>Email is required<span class="tag">&lt;/span&gt;</span>}
+      <span class="tag">&lt;button&gt;</span>Submit<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/form&gt;</span>
+  );
+}`
+          }
+        ],
+        remember: [
+          'React Hook Form uses <strong>uncontrolled inputs</strong> under the hood — it doesn\'t re-render on every keystroke, making large forms much faster.',
+          'Validate on <code>blur</code> (when the user leaves a field) rather than on every keystroke — it\'s less aggressive and better UX.',
+          'Put validation schema (Zod/Yup) in a separate file — it\'s reusable on the backend and keeps your component clean.'
+        ]
+      },
+
+      11: {
+        num: 'Stage 11',
+        title: 'Performance',
+        color: '#64748b',
+        numBg: 'background:#33415520;color:#64748b;border:1px solid #33415540',
+        explanation: `React re-renders a component any time its state or props change — including all its children. <code>React.memo</code> skips a re-render if props haven't changed. <code>useMemo</code> and <code>useCallback</code> prevent new object/function references from triggering unnecessary renders down the tree.`,
+        examples: [
+          {
+            label: 'React.memo and useCallback working together',
+            code: `<span class="cm">// Memo: only re-render if props actually change</span>
+<span class="kw">const</span> TodoItem = React.<span class="fn">memo</span>(<span class="kw">function</span> <span class="fn">TodoItem</span>({ todo, onDelete }) {
+  <span class="kw">return</span> <span class="tag">&lt;li</span> <span class="attr">onClick</span>={() =&gt; <span class="fn">onDelete</span>(todo.id)}<span class="tag">&gt;</span>{todo.title}<span class="tag">&lt;/li&gt;</span>;
+});
+
+<span class="cm">// Stable reference so memo comparison doesn't break</span>
+<span class="kw">const</span> handleDelete = <span class="fn">useCallback</span>(
+  (id) =&gt; <span class="fn">dispatch</span>({ type: <span class="str">'delete'</span>, id }),
+  [dispatch]
+);`
+          }
+        ],
+        remember: [
+          '<strong>Profile before you optimize.</strong> Use React DevTools Profiler to find actual bottlenecks — don\'t add memoization everywhere by default.',
+          '<code>React.memo</code> does a <strong>shallow comparison</strong>. If you pass a new object or array literal as a prop on each render, memo won\'t help.',
+          'Use <code>React.lazy()</code> + <code>Suspense</code> to split large route components into separate bundles — this reduces the initial page load significantly.'
+        ]
+      },
+
+      12: {
+        num: 'Stage 12',
+        title: 'Testing',
+        color: '#64748b',
+        numBg: 'background:#33415520;color:#64748b;border:1px solid #33415540',
+        explanation: `React Testing Library encourages testing from the user's perspective: find elements the way a user would (by role, text, or label), interact with them, and assert on visible outcomes. This makes tests resilient to refactors because they don't depend on internal implementation details.`,
+        examples: [
+          {
+            label: 'Render, click, and assert',
+            code: `<span class="kw">import</span> { render, screen } <span class="kw">from</span> <span class="str">'@testing-library/react'</span>;
+<span class="kw">import</span> userEvent              <span class="kw">from</span> <span class="str">'@testing-library/user-event'</span>;
+
+<span class="fn">test</span>(<span class="str">'increments counter on click'</span>, <span class="kw">async</span> () =&gt; {
+  <span class="fn">render</span>(<span class="tag">&lt;Counter /&gt;</span>);
+
+  <span class="kw">const</span> btn = screen.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/clicked 0/i</span> });
+  <span class="kw">await</span> userEvent.<span class="fn">click</span>(btn);
+
+  screen.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/clicked 1/i</span> }); <span class="cm">// passes</span>
+});`
+          }
+        ],
+        remember: [
+          'Prefer <code>getByRole</code> over <code>getByTestId</code> — it checks accessibility semantics and tests what real users and screen readers actually see.',
+          'Test <strong>behavior</strong>, not implementation. Don\'t assert on state variables or internal function calls — assert on what appears in the DOM.',
+          'Use <code>msw</code> (Mock Service Worker) to intercept real HTTP requests in tests — it\'s more realistic than mocking axios directly.'
+        ]
+      }
+    };
+
+    function openPanel(id) {
+      const s = stages[id];
+      if (!s) return;
+
+      document.getElementById('panelNum').textContent = s.num;
+      document.getElementById('panelNum').style.cssText = s.numBg;
+      document.getElementById('panelTitle').textContent = s.title;
+      document.getElementById('panelTitle').style.color = s.color;
+      document.getElementById('panelExplanation').innerHTML = s.explanation;
+
+      const exEl = document.getElementById('panelExamples');
+      exEl.innerHTML = s.examples.map(ex => `
+        <div class="code-label">${ex.label}</div>
+        <div class="code-block">${ex.code}</div>
+      `).join('');
+
+      const remEl = document.getElementById('panelRemember');
+      remEl.innerHTML = s.remember.map((pt, i) => `
+        <li>
+          <span class="remember-icon">${i + 1}</span>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+
+      new bootstrap.Offcanvas(document.getElementById('stagePanel')).show();
+    }
+  </script>
+</body>
+</html>
